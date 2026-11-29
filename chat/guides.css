@@ -18,3 +18,14 @@
 @media(prefers-reduced-motion:reduce){.guide-tour-card{animation:none}}
 
 .app.guide-tour-open .side{transition:none!important}.guide-tour:has(.guide-tour-focus[hidden]){background:#020617b8}.guide-tour{zoom:calc(1 / var(--pz,1))}
+
+/* Alan: an expressive 3-column, 2-row portrait sheet. */
+.orbit-guide-portrait.guide-alan{background-image:url('assets/guides/orbit-alan.webp?v=1');background-size:100% 100%}
+.orbit-guide-portrait.guide-alan.expression-happy{background-position:0% 0%}
+.orbit-guide-portrait.guide-alan.expression-excited{background-position:50% 0%}
+.orbit-guide-portrait.guide-alan.expression-surprised{background-position:100% 0%}
+.orbit-guide-portrait.guide-alan.expression-thoughtful{background-position:0% 100%}
+.orbit-guide-portrait.guide-alan.expression-neutral{background-position:50% 100%}
+@media(max-width:700px){.orbit-guide-choices{grid-template-columns:1fr}.orbit-guide-choices article{display:grid;grid-template-columns:minmax(95px,35%) 1fr;align-items:center}.orbit-guide-choices .orbit-guide-portrait{width:100%;margin:0}.orbit-guide-choice-copy{border-top:0;border-left:1px solid #9d87e73a;padding:12px}.orbit-guide-choice-copy p{margin-bottom:8px}}
+
+@media(min-width:701px){.orbit-guide-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
