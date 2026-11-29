@@ -19,8 +19,8 @@
 
 .app.guide-tour-open .side{transition:none!important}.guide-tour:has(.guide-tour-focus[hidden]){background:#020617b8}.guide-tour{zoom:calc(1 / var(--pz,1))}
 
-/* Alan: an expressive 3-column, 2-row portrait sheet. */
-.orbit-guide-portrait.guide-alan{background-image:url('assets/guides/orbit-alan.webp?v=1');background-size:100% 100%}
+/* Alan uses the same square portrait, glow and expression framing as Elara and Stellan. His 3 x 2 sheet needs 300% x 200% sizing so a single expression fills each portrait. */
+.orbit-guide-portrait.guide-alan{background-image:url('assets/guides/orbit-alan.webp?v=1');background-size:300% 200%;background-repeat:no-repeat;filter:drop-shadow(0 0 10px #8078ff45)}
 .orbit-guide-portrait.guide-alan.expression-happy{background-position:0% 0%}
 .orbit-guide-portrait.guide-alan.expression-excited{background-position:50% 0%}
 .orbit-guide-portrait.guide-alan.expression-surprised{background-position:100% 0%}
