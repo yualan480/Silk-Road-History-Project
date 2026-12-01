@@ -1,12 +1,12 @@
 // Games play inside Orbit unless explicitly marked with externalUrl.
 export const UNBLOCKED_GAMES=[
 {
- id:'asphalt-8',title:'Asphalt 8: Airborne',category:'Racing',players:'Single player / online multiplayer',
- description:'Official Gameloft racing game for supported devices. This is an install link, not a browser-playable game.',
- image:'assets/asphalt8-link.svg',externalUrl:'https://play.google.com/pc-store/games/details?id=com.gameloft.android.ANMP.GloftA8HM',
- externalLabel:'Official install page ↗ · Not playable in browser',
- tags:['asphalt','asphalt 8','airborne','cars','driving','racing','gameloft'],
- controls:'Opens the official Asphalt 8 install page. The game does not run within Orbit.'
+ id:'sports-car-championship',title:'Sports Car Championship (Asphalt 8 alternative)',category:'Racing',players:'Single player',
+ description:'Play a browser-based 3D sports-car championship with racing opponents and cars to unlock. This is an alternative to Asphalt 8, not the original Gameloft game.',
+ image:'assets/asphalt8-link.svg',externalUrl:'https://www.crazygames.com/game/sports-car-championship',
+ externalLabel:'Play online ↗ · Opens in a new tab',
+ tags:['asphalt','asphalt 8','airborne','cars','driving','racing','championship','3d'],
+ controls:'Opens Sports Car Championship on CrazyGames in a new tab; online play depends on the game host.'
 },
 {
  id:'openkrillion',title:'OpenKrillion — Community Edition',category:'Quiz',players:'Single player',
