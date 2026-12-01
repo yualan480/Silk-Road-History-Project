@@ -1,5 +1,14 @@
 // Games play inside Orbit unless explicitly marked with externalUrl.
-export const UNBLOCKED_GAMES=[{
+export const UNBLOCKED_GAMES=[
+{
+ id:'asphalt-8',title:'Asphalt 8: Airborne',category:'Racing',players:'Single player / online multiplayer',
+ description:'Official Gameloft racing game for supported devices. This is an install link, not a browser-playable game.',
+ image:'assets/asphalt8-link.svg',externalUrl:'https://play.google.com/pc-store/games/details?id=com.gameloft.android.ANMP.GloftA8HM',
+ externalLabel:'Official install page ↗ · Not playable in browser',
+ tags:['asphalt','asphalt 8','airborne','cars','driving','racing','gameloft'],
+ controls:'Opens the official Asphalt 8 install page. The game does not run within Orbit.'
+},
+{
  id:'openkrillion',title:'OpenKrillion — Community Edition',category:'Quiz',players:'Single player',
  description:'A locally hosted, open-source Krillion-inspired trivia dive. Seven timed rounds, rare-answer scoring, practice and an animated ocean. Uses a small independent sample question bank; not official Krillion.',
  image:'../games/openkrillion/assets/icon.png',src:'../games/openkrillion/index.html?v=1',
