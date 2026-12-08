@@ -1,6 +1,8 @@
 export function renderOrbitSearch(main, { initialUrl = '' } = {}) {
   const targetOrigin = 'https://orbitsearch.onrender.com';
-  const source = targetOrigin + (initialUrl ? '/?url=' + encodeURIComponent(initialUrl) : '/');
+  // Load the browser UI as a first-party page. Never send Orbit Search's own
+  // /browser route through its Scramjet proxy.
+  const source = targetOrigin + '/browser' + (initialUrl ? '?url=' + encodeURIComponent(initialUrl) : '');
   let frame = main.querySelector('[data-orbit-search] iframe');
   if (frame) { if (frame.src !== source) frame.src = source; return; }
   main.innerHTML='<section data-orbit-search style="display:flex;flex-direction:column;flex:1;min-height:0;height:100%;width:100%"></section>';
