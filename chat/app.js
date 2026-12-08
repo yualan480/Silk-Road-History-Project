@@ -6,6 +6,7 @@ import {schoolSignupDetails} from './school-signup.js?v=4';
 import {shouldSendOnEnter} from './composer-input.js?v=1';
 import {setSidebarOpen,syncSidebar} from './phone-navigation.js?v=1';
 import {initUnblockedGames} from './unblocked-games.js?v=52';
+import {renderOrbitSearch} from './orbit-search.js?v=1';
 import { initGuides } from './guides.js?v=7';
 if (/[?&]embed=social/.test(location.search)) document.documentElement.classList.add('embed');
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
@@ -886,7 +887,7 @@ const onlineCount = () => S.members.filter(m => statusOf(prof(m.user_id)) !== 'o
 
 function navTo(k) {
   if(k==='gms'){closeSide();GMS.open();return;}
-  if (['intelligence','tournaments','tournament','search'].includes(k)) k='home';
+  if (['intelligence','tournaments','tournament'].includes(k)) k='home';
   closeSide(); if (k !== 'gamer') { gamesLock(false); O.gameOpen(false); }   // leaving Orbit Games: the music comes back
   if (k === 'dm' || k === 'communities' || k === 'friends') S.socialOpen = true;
   if (k === 'unblocked' || k === 'gamer' || k === 'shop' || k === 'gamble' || k === 'orbitcraft') S.funOpen = true;
@@ -1068,7 +1069,7 @@ function renderSide() {
   const funNav = `<div class="nav-grp${funOpen ? ' open' : ''}"><button type="button" class="nav-i nav-grp-h${inFun && !funOpen ? ' on' : ''}" data-fun aria-expanded="${funOpen}" aria-controls="navfun">${ic('smile')}<span>Explore</span><span class="nav-chev" aria-hidden="true">${ic('chev', 16)}</span></button>
     <div class="nav-sub" id="navfun" role="group" aria-label="Explore"${funOpen ? '' : ' hidden'}>${nav('unblocked', 'Unblocked Games', 'compass')}${nav('gamer', 'Orbit Games', 'gamepad')}${nav('shop', 'Orbit Shop', 'shop')}${nav('gamble', 'Orbit Casino', 'dice')}${nav('orbitcraft', 'Orbitcraft', 'gamepad')}</div></div>`;
   side.innerHTML = `<div class="brand"><div class="bwrap sidebar-orbit-logo"><span class="sbplanet" aria-hidden="true"><img src="orbit-logo-planet.png" alt="" width="660" height="444"><span class="sbmoon-orbits"><span class="sbmoon-track sbmoon-track-a"><i class="sbmoon sbmoon-a"></i></span><span class="sbmoon-track sbmoon-track-b"><i class="sbmoon sbmoon-b"></i></span></span></span><img class="sbword" src="orbit-wordmark.png" alt="Orbit" width="518" height="180"></div><button type="button" class="ib sidebar-close" data-sidebar-close aria-label="Close sidebar">${ic('x')}</button></div>
-  <nav class="nav" aria-label="Orbit navigation">${nav('home', 'Home', 'home')}${nav('roles', 'Roles', 'tag')}${socialNav}${nav('events', 'Events', 'calendar')}${funNav}${nav('leaderboard', 'Orbit Leaderboard', 'trophy')}${nav('ai', GUIDE.selectedName() ? 'Ask ' + GUIDE.selectedName() : 'Choose Your Guide', 'sparkle')}</nav>
+  <nav class="nav" aria-label="Orbit navigation">${nav('home', 'Home', 'home')}${nav('roles', 'Roles', 'tag')}${socialNav}${nav('events', 'Events', 'calendar')}${funNav}${nav('leaderboard', 'Orbit Leaderboard', 'trophy')}${nav('ai', GUIDE.selectedName() ? 'Ask ' + GUIDE.selectedName() : 'Choose Your Guide', 'sparkle')}${nav('search', 'Search', 'search')}</nav>
   ${O.sideCal()}
   <div class="scroll">${S.view === 'dm' ? dmList() : socialList()}</div>
   ${V.ch ? `<div class="vpanel" id="vp"><button class="t" id="vo" title="Open call" aria-label="Open call screen"><b>Voice connected</b><small></small></button><button class="ib" id="vl" title="Leave voice" aria-label="Leave voice channel">${ic('phoneOff', 18)}</button></div>` : ''}
@@ -1485,6 +1486,7 @@ function renderMainInner(loading) {
   if (S.view === 'gms') {S.view='home';queueMicrotask(()=>GMS.open());return renderHome(main);}
   if (S.view === 'tesd-calendar') return renderTesdCalendar(main);
   if (S.view === 'unblocked') return UB.render(main);
+  if (S.view === 'search') return renderOrbitSearch(main);
   if (S.view === 'leaderboard') return renderLeaderboard(main);
   if (S.view === 'shop') return SHOP.render(main);
   if (S.view === 'gamer') return renderGamer(main);
