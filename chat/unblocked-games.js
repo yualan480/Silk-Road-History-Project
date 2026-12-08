@@ -1,5 +1,5 @@
 import {moduleAsset} from './asset-url.js?v=1';
-import{UNBLOCKED_GAMES}from'./unblocked-catalog.js?v=52';
+import{UNBLOCKED_GAMES}from'./unblocked-catalog.js?v=53';
 export function initUnblockedGames({menuBtn,bindMenu,ic,onPlaying=()=>{},openSearch=()=>{}}){
  let root=null,query='',category='All games',current=null;
  const $=q=>root?.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
