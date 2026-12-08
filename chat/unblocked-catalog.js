@@ -3,7 +3,7 @@ export const UNBLOCKED_GAMES=[
 {
  id:'roblox',featured:true,title:'Roblox',category:'Sandbox',players:'Online multiplayer',
  description:'Open the official Roblox website in a new tab, just like Krillion and Minellion.',
- image:'./games/arcade-covers/roblox.svg',externalUrl:'https://www.roblox.com/home',
+ image:'./games/arcade-covers/roblox.svg?v=2',externalUrl:'https://www.roblox.com/home',
  externalLabel:'Official website ↗ · Opens a new tab',
  tags:['roblox','sandbox','multiplayer','online','experiences','games','official'],
  controls:'Opens the official Roblox website directly in a new tab, just like Krillion and Minellion. Sign in on Roblox to play supported experiences.'
