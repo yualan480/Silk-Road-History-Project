@@ -11,6 +11,10 @@ test('fixed-site guest sessions need no Orbit account, retain origin checks, exp
  const issue=(origin,guest=id)=>fetch(base+'/api/guest-session',{method:'POST',headers:{Origin:origin,'X-Orbit-Guest-ID':guest}});
  assert.equal((await issue('https://unrelated.example')).status,403);
  assert.equal((await issue(base,'invalid')).status,400);
+ const robloxResponse=await fetch(base+'/api/guest-session?url='+encodeURIComponent('https://www.roblox.com/home'),{method:'POST',headers:{Origin:base,'X-Orbit-Guest-ID':randomUUID()}});
+ assert.equal(robloxResponse.status,200);assert.equal((await robloxResponse.json()).target,'https://www.roblox.com/home');
+ const loopResponse=await fetch(base+'/api/guest-session?url='+encodeURIComponent('https://127.0.0.1:'+server.address().port+'/'),{method:'POST',headers:{Origin:base,'X-Orbit-Guest-ID':randomUUID()}});
+ assert.equal(loopResponse.status,400);
  const response=await issue(base);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
  const data=await response.json();assert.equal(data.target,'https://search.orbitstayintheloop.workers.dev/chat/?entry=orbit');assert.match(data.token,/^[a-zA-Z0-9_-]{43}$/);assert.ok(data.expires>Date.now()&&data.expires<=Date.now()+30*60*1000);
  assert.equal((await (await issue(base)).json()).token,data.token);
