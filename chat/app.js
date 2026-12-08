@@ -886,6 +886,13 @@ const renderAll = () => { renderSide(); renderMain(); renderMembers(); };
 const onlineCount = () => S.members.filter(m => statusOf(prof(m.user_id)) !== 'offline').length;
 
 function navTo(k) {
+  if (k === 'search') {
+    closeSide();
+    const target = 'https://orbitsearch.onrender.com/' + (S.searchInitialUrl ? '?url=' + encodeURIComponent(S.searchInitialUrl) : '');
+    S.searchInitialUrl = '';
+    window.open(target, '_blank', 'noopener,noreferrer');
+    return;
+  }
   if(k==='gms'){closeSide();GMS.open();return;}
   if (['intelligence','tournaments','tournament'].includes(k)) k='home';
   closeSide(); if (k !== 'gamer') { gamesLock(false); O.gameOpen(false); }   // leaving Orbit Games: the music comes back
