@@ -21,6 +21,10 @@ const runtime=createProxyRuntime();
 window.addEventListener('message', async event => {
   if (event.source !== orbitWindow || event.origin !== config.parent) return;
   if(event.data?.type==='orbit-search-hello'){notify({type:'orbit-search-ready',connectionId});return;}
+  if(event.data?.type==='orbit-search-navigate'){
+    try{const target=new URL(event.data.url);if(['https:','http:'].includes(target.protocol))navigate(target.href);}catch{}
+    return;
+  }
   if(!['orbit-search-session','orbit-search-account'].includes(event.data?.type))return;
   try {
     let session=event.data;
