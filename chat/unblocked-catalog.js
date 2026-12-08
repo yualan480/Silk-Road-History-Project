@@ -2,11 +2,11 @@
 export const UNBLOCKED_GAMES=[
 {
  id:'roblox',featured:true,title:'Roblox',category:'Sandbox',players:'Online multiplayer',
- description:'Play Roblox on its official website in a new tab. Sign in to your Roblox account to access your experiences.',
- image:'./games/arcade-covers/roblox.svg',externalUrl:'https://www.roblox.com/home',
- externalLabel:'Official website ↗ · Opens in a new tab',
+ description:'Open Roblox through Orbit Search in a separate window. Sign in to your Roblox account to access your experiences.',
+ image:'./games/arcade-covers/roblox.svg',searchUrl:'https://www.roblox.com/home',
+ externalLabel:'Official website · Opens in Orbit Search window',
  tags:['roblox','sandbox','multiplayer','online','experiences','games','official'],
- controls:'Opens the official Roblox website in a new tab. Sign in on Roblox to play supported experiences.'
+ controls:'Opens the official Roblox website through Orbit Search in a separate window. Sign in on Roblox to play supported experiences.'
 },
 {
  id:'sports-car-championship',title:'Sports Car Championship (Asphalt 8 alternative)',category:'Racing',players:'Single player',
