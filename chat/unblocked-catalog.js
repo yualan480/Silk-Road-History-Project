@@ -1,9 +1,9 @@
 // Games play inside Orbit unless explicitly marked with externalUrl.
 export const UNBLOCKED_GAMES=[
 {
- id:'roblox',ranked:true,title:'Roblox',category:'Sandbox',players:'Online multiplayer',
+ id:'roblox',featured:true,title:'Roblox',category:'Sandbox',players:'Online multiplayer',
  description:'Play Roblox on its official website through Orbit Search. Sign in to your Roblox account to access your experiences.',
- image:'./orbit-logo-planet.png',searchUrl:'https://www.roblox.com/home',
+ image:'./games/arcade-covers/roblox.svg',searchUrl:'https://www.roblox.com/home',
  tags:['roblox','sandbox','multiplayer','online','experiences','games','official'],
  controls:'Opens the official Roblox website inside Orbit Search. Sign in on Roblox to play supported experiences.'
 },
@@ -24,7 +24,7 @@ export const UNBLOCKED_GAMES=[
 },{
  id:'minellion',title:'Minellion',category:'Arcade',players:'Single player',
  description:'Play Minellion in a new tab, just like Krillion.',
- image:'./orbit-logo-planet.png',externalUrl:'https://minellion.io/',
+ image:'./games/arcade-covers/minellion.svg',externalUrl:'https://minellion.io/',
  externalLabel:'Play online ↗ · Opens in a new tab',
  tags:['minellion','arcade','browser','game'],
  controls:'Opens the official Minellion website in a new tab.'
