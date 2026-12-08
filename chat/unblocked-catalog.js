@@ -15,6 +15,12 @@ export const UNBLOCKED_GAMES=[
  tags:['krillion','openkrillion','community','trivia','quiz','rare','answers'],
  controls:'Type an answer and press Enter. Rarer accepted answers score more. This community edition uses sample questions. Settings and logbook save in this browser; server progress can reset on a Render redeploy. No Orbit account sync.'
 },{
+ id:'minellion',title:'Minellion',category:'Arcade',players:'Single player',
+ description:'Play Minellion through Orbit Search.',
+ image:'../games/krillion/cover.png',searchUrl:'https://minellion.io/',
+ tags:['minellion','arcade','browser','game'],
+ controls:'Opens Minellion inside Orbit Search.'
+},{
  id:'krillion',title:'Krillion',category:'Quiz',players:'Single player',
  description:'The official daily trivia dive: seven prompts, with rarer answers taking you deeper. Opens the official website in a new tab.',
  image:'../games/krillion/cover.png',externalUrl:'https://krillion.io/',
