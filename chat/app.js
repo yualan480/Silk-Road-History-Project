@@ -909,9 +909,6 @@ function navTo(k) {
       } catch (error) { toast(error.message || 'Could not connect Orbit Search.'); }
     };
     window.addEventListener('message', onSearchReady);
-    // Avoid leaving a stale listener if the user closes the popup before it loads.
-    const cleanup = () => { window.removeEventListener('message', onSearchReady); };
-    searchWindow.addEventListener?.('pagehide', cleanup, { once: true });
     return;
   }
   if(k==='gms'){closeSide();GMS.open();return;}
