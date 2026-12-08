@@ -888,10 +888,30 @@ const onlineCount = () => S.members.filter(m => statusOf(prof(m.user_id)) !== 'o
 function navTo(k) {
   if (k === 'search') {
     closeSide();
-    const target = 'https://orbitsearch.onrender.com/' + (S.searchInitialUrl ? '?url=' + encodeURIComponent(S.searchInitialUrl) : '');
+    const targetOrigin = 'https://orbitsearch.onrender.com';
+    const initialUrl = S.searchInitialUrl || '';
     S.searchInitialUrl = '';
-    const searchWindow = window.open(target, 'orbit-search-window', 'popup=yes,width=1280,height=850,resizable=yes,scrollbars=yes');
-    searchWindow?.focus();
+    // Open the Search launcher at its clean origin. Do not encode the target
+    // as ?url= on the Search origin: Scramjet can mistake that wrapper URL
+    // for a destination and reject it as a same-origin proxy loop.
+    const searchWindow = window.open(targetOrigin + '/', 'orbit-search-window', 'popup=yes,width=1280,height=850,resizable=yes,scrollbars=yes');
+    if (!searchWindow) { toast('Allow pop-ups for Orbit to open Orbit Search.'); return; }
+    searchWindow.focus();
+    let handedOff = false;
+    const onSearchReady = async event => {
+      if (event.origin !== targetOrigin || event.source !== searchWindow || event.data?.type !== 'orbit-search-ready' || handedOff) return;
+      handedOff = true;
+      window.removeEventListener('message', onSearchReady);
+      try {
+        const { data, error } = await sb.auth.getSession();
+        if (error || !data?.session?.access_token) throw new Error('Your Orbit session expired. Sign in again and reopen Search.');
+        searchWindow.postMessage({ type: 'orbit-search-account', accessToken: data.session.access_token, initialUrl }, targetOrigin);
+      } catch (error) { toast(error.message || 'Could not connect Orbit Search.'); }
+    };
+    window.addEventListener('message', onSearchReady);
+    // Avoid leaving a stale listener if the user closes the popup before it loads.
+    const cleanup = () => { window.removeEventListener('message', onSearchReady); };
+    searchWindow.addEventListener?.('pagehide', cleanup, { once: true });
     return;
   }
   if(k==='gms'){closeSide();GMS.open();return;}
