@@ -1086,7 +1086,7 @@ function renderSide() {
   side.scrollTop = sideKeep;
   side.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
     if (b.dataset.nav === 'search') {
-      window.open('https://orbitsearch.onrender.com/', '_blank', 'noopener,noreferrer');
+      window.open(window.location.origin, '_blank', 'noopener,noreferrer');
       return;
     }
     navTo(b.dataset.nav);
