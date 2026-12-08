@@ -1,6 +1,13 @@
 // Games play inside Orbit unless explicitly marked with externalUrl.
 export const UNBLOCKED_GAMES=[
 {
+ id:'roblox',ranked:true,title:'Roblox',category:'Sandbox',players:'Online multiplayer',
+ description:'Play Roblox on its official website through Orbit Search. Sign in to your Roblox account to access your experiences.',
+ image:'./orbit-logo-planet.png',searchUrl:'https://www.roblox.com/home',
+ tags:['roblox','sandbox','multiplayer','online','experiences','games','official'],
+ controls:'Opens the official Roblox website inside Orbit Search. Sign in on Roblox to play supported experiences.'
+},
+{
  id:'sports-car-championship',title:'Sports Car Championship (Asphalt 8 alternative)',category:'Racing',players:'Single player',
  description:'Play a browser-based 3D sports-car championship with racing opponents and cars to unlock. This is an alternative to Asphalt 8, not the original Gameloft game.',
  image:'assets/asphalt8-link.svg',externalUrl:'https://www.crazygames.com/game/sports-car-championship',
