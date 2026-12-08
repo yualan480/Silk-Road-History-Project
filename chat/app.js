@@ -1084,7 +1084,13 @@ function renderSide() {
   <div class="me"><button class="row" id="mep" title="Your profile">${av(S.me)}<span class="t"><b>${esc(S.me.display_name)}${SHOP.coHtml(S.me.id)}</b><small>${S.me.custom_status ? esc(S.me.custom_status) : '<i class="odot"></i>Online'}</small></span>${orbitChip()}</button><button class="ib ${V.muted || V.deaf ? 'bad' : ''}" id="vm" title="${V.muted || V.deaf ? 'Unmute microphone' : 'Mute microphone'}" aria-label="Toggle microphone" aria-pressed="${V.muted || V.deaf}">${ic(V.muted || V.deaf ? 'micOff' : 'mic', 18)}</button><button class="ib ${V.deaf ? 'bad' : ''}" id="vd" title="${V.deaf ? 'Undeafen' : 'Deafen (stop hearing voice chat)'}" aria-label="Toggle deafen" aria-pressed="${V.deaf}">${ic('headphones', 18)}</button><button class="ib ${soundMuted ? 'bad' : ''}" id="sn" title="${soundMuted ? 'Unmute notification sounds' : 'Mute notification sounds'}" aria-label="Toggle notification sounds" aria-pressed="${soundMuted}">${ic(soundMuted ? 'bellOff' : 'bell', 18)}</button>${canAdmin() ? `<button class="ib" id="adm" title="Admin dashboard" aria-label="Admin dashboard">${ic('shield', 18)}${S.reportCount && can('view_reports') ? '<span class="dot"></span>' : ''}</button>` : ''}<button class="ib" id="set" title="Settings" aria-label="Settings">${ic('settings', 18)}</button></div>`;
   $('.scroll', side).scrollTop = keep;
   side.scrollTop = sideKeep;
-  side.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => navTo(b.dataset.nav));
+  side.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
+    if (b.dataset.nav === 'search') {
+      window.open(window.location.origin, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    navTo(b.dataset.nav);
+  });
   side.querySelectorAll('[data-social]').forEach(b => b.onclick = () => { S.socialOpen = !(S.socialOpen ?? inSocial); renderSide(); });
   side.querySelectorAll('[data-fun]').forEach(b => b.onclick = () => { S.funOpen = !(S.funOpen ?? inFun); renderSide(); });
   side.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.moreNav = !S.moreNav; renderSide(); });
