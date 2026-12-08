@@ -63,3 +63,6 @@
 .ub-page:not(.ub-player)>.top .title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 
 .ub-external { display:block; margin-top:5px; color:#bfcef0; font:400 12px/1.4 Outfit,sans-serif; }
+
+.ub-featured{display:inline-flex;flex:none;align-items:center;padding:3px 7px;border:1px solid #54d58b;border-radius:6px;background:#123d2b;color:#9fffc1;font:700 10px/1.2 var(--sans,Arial,sans-serif);letter-spacing:.035em;text-shadow:none}
+.ub-player-top .ub-featured{margin-left:8px;vertical-align:middle}
