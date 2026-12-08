@@ -44,13 +44,22 @@ const server = http.createServer(async (req, res) => {
     if(req.method!=='POST'||!own){res.writeHead(403);return res.end(JSON.stringify({message:'Open this page to connect its proxy.'}));}
     const guest=req.headers['x-orbit-guest-id'];
     if(typeof guest!=='string'||!/^[a-f0-9-]{36}$/i.test(guest)){res.writeHead(400);return res.end(JSON.stringify({message:'Reload this page to create a guest session.'}));}
+    let destination=target.href;
+    const requested=url.searchParams.get('url');
+    if(requested){
+      try{
+        const candidate=new URL(requested);
+        if(candidate.protocol!=='https:'||(candidate.hostname!=='minellion.io'&&!candidate.hostname.endsWith('.minellion.io'))||candidate.username||candidate.password)throw new Error('Invalid launch target');
+        destination=candidate.href;
+      }catch{res.writeHead(400);return res.end(JSON.stringify({message:'That launch address is not allowed.'}));}
+    }
     const ip=req.socket.remoteAddress,now=Date.now(),key='guest:'+ip;
     for(const [key,value] of attempts)if(now-value.start>60000)attempts.delete(key);
     const rate=attempts.get(key)||{start:now,count:0};attempts.set(key,rate);
     if(++rate.count>60){res.writeHead(429);return res.end(JSON.stringify({message:'Please wait a minute and retry.'}));}
     try{
       const id='guest:'+createHash('sha256').update(ip+'|'+guest).digest('hex');
-      return res.end(JSON.stringify({...sessions.issue({id,expiresAt:now+30*60*1000}),target:target.href}));
+      return res.end(JSON.stringify({...sessions.issue({id,expiresAt:now+30*60*1000}),target:destination}));
     }catch{res.writeHead(503);return res.end(JSON.stringify({message:'The proxy is busy. Try again shortly.'}));}
   }
   if (url.pathname === '/api/session') {
