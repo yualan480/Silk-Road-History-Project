@@ -4,7 +4,9 @@ let guestId;try{guestId=sessionStorage.getItem('orbit-search-guest');}catch{}
 if(!/^[a-f0-9-]{36}$/i.test(guestId||'')){guestId=crypto.randomUUID();try{sessionStorage.setItem('orbit-search-guest',guestId);}catch{}}
 const runtime=createProxyRuntime();
 async function session(){
- const response=await fetch('/api/guest-session',{method:'POST',headers:{'X-Orbit-Guest-ID':guestId}});
+ const requested=new URLSearchParams(location.search).get('url');
+ const endpoint=requested?'/api/guest-session?url='+encodeURIComponent(requested):'/api/guest-session';
+ const response=await fetch(endpoint,{method:'POST',headers:{'X-Orbit-Guest-ID':guestId}});
  const data=await response.json();if(!response.ok)throw new Error(data.message||'The proxy could not connect. Reload to retry.');
  return data;
 }
