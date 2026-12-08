@@ -890,7 +890,8 @@ function navTo(k) {
     closeSide();
     const target = 'https://orbitsearch.onrender.com/' + (S.searchInitialUrl ? '?url=' + encodeURIComponent(S.searchInitialUrl) : '');
     S.searchInitialUrl = '';
-    window.open(target, '_blank');
+    const searchWindow = window.open(target, 'orbit-search-window', 'popup=yes,width=1280,height=850,resizable=yes,scrollbars=yes');
+    searchWindow?.focus();
     return;
   }
   if(k==='gms'){closeSide();GMS.open();return;}
