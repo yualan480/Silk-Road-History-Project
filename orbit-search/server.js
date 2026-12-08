@@ -52,7 +52,7 @@ const server = http.createServer(async (req, res) => {
     if(requested){
       try{
         const candidate=new URL(requested);
-        if(candidate.protocol!=='https:'||(candidate.hostname!=='minellion.io'&&!candidate.hostname.endsWith('.minellion.io'))||candidate.username||candidate.password||candidate.origin===ownOrigin)throw new Error('Invalid launch target');
+        if(candidate.protocol!=='https:'||(!['minellion.io','roblox.com'].some(domain=>candidate.hostname===domain||candidate.hostname.endsWith('.'+domain)))||candidate.username||candidate.password||candidate.origin===ownOrigin)throw new Error('Invalid launch target');
         destination=candidate.href;
       }catch{res.writeHead(400);return res.end(JSON.stringify({message:'That launch address is not allowed.'}));}
     }
