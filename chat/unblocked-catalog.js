@@ -17,7 +17,7 @@ export const UNBLOCKED_GAMES=[
 },{
  id:'minellion',title:'Minellion',category:'Arcade',players:'Single player',
  description:'Play Minellion through Orbit Search.',
- image:'../games/krillion/cover.png',searchUrl:'https://minellion.io/',
+ image:'./orbit-logo-planet.png',searchUrl:'https://minellion.io/',
  tags:['minellion','arcade','browser','game'],
  controls:'Opens Minellion inside Orbit Search.'
 },{
