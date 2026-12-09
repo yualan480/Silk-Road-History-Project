@@ -17,6 +17,14 @@ export const UNBLOCKED_GAMES=[
  controls:'Opens the official New York Times Wordle game in a new tab. The official site handles the daily puzzle and progress.'
 },
 {
+ id:'townscaper',title:'Townscaper',category:'Creative',players:'Single player',
+ description:'Build colorful seaside towns block by block in the official free browser demo by Oskar Stålberg.',
+ image:'../games/icon.png',externalUrl:'https://oskarstalberg.com/Townscaper/',
+ externalLabel:'Official browser demo ↗ · Opens a new tab',
+ tags:['townscaper','townscraper','building','city builder','creative','sandbox','architecture','relaxing'],
+ controls:'Opens the official Townscaper browser demo in a new tab. Click to place building blocks, right-click to remove them, and drag to rotate the view. The official WebGL demo does not support mobile devices.'
+},
+{
  id:'sports-car-championship',title:'Sports Car Championship (Asphalt 8 alternative)',category:'Racing',players:'Single player',
  description:'Play a browser-based 3D sports-car championship with racing opponents and cars to unlock. This is an alternative to Asphalt 8, not the original Gameloft game.',
  image:'assets/asphalt8-link.svg',externalUrl:'https://www.crazygames.com/game/sports-car-championship',
