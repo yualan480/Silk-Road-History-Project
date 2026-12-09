@@ -10,11 +10,10 @@ export const UNBLOCKED_GAMES=[
 },
 {
  id:'wordle',featured:true,title:'Wordle',category:'Puzzle',players:'Single player',
- description:'Solve the official daily five-letter word puzzle. Opens the official New York Times game in a new tab.',
- image:'../games/arcade-covers/wordle.webp',externalUrl:'https://www.nytimes.com/games/wordle/index.html',
- externalLabel:'Official game ↗ · Opens a new tab',
+ description:'Solve the official daily five-letter word puzzle. Opens the official New York Times game through Orbit Search.',
+ image:'../games/arcade-covers/wordle.webp',searchUrl:'https://www.nytimes.com/games/wordle/index.html',
  tags:['wordle','new york times','nyt','word puzzle','daily','words','letters','guessing'],
- controls:'Opens the official New York Times Wordle game in a new tab. The official site handles the daily puzzle and progress.'
+ controls:'Opens the official New York Times Wordle game inside Orbit Search. The official site handles the daily puzzle and progress.'
 },
 {
  id:'townscaper',title:'Townscaper',category:'Creative',players:'Single player',
