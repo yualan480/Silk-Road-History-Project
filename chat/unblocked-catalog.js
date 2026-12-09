@@ -9,6 +9,14 @@ export const UNBLOCKED_GAMES=[
  controls:'Opens the official Roblox website directly in a new tab, just like Krillion and Minellion. Sign in on Roblox to play supported experiences.'
 },
 {
+ id:'wordle',featured:true,title:'Wordle',category:'Puzzle',players:'Single player',
+ description:'Solve the official daily five-letter word puzzle. Opens the official New York Times game in a new tab.',
+ image:'../games/icon.png',externalUrl:'https://www.nytimes.com/games/wordle/index.html',
+ externalLabel:'Official game ↗ · Opens a new tab',
+ tags:['wordle','new york times','nyt','word puzzle','daily','words','letters','guessing'],
+ controls:'Opens the official New York Times Wordle game in a new tab. The official site handles the daily puzzle and progress.'
+},
+{
  id:'sports-car-championship',title:'Sports Car Championship (Asphalt 8 alternative)',category:'Racing',players:'Single player',
  description:'Play a browser-based 3D sports-car championship with racing opponents and cars to unlock. This is an alternative to Asphalt 8, not the original Gameloft game.',
  image:'assets/asphalt8-link.svg',externalUrl:'https://www.crazygames.com/game/sports-car-championship',
