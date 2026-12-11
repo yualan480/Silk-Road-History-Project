@@ -210,3 +210,8 @@ h2.olname{font-size:1.45rem}
 .msg:has(>.av[data-loop]){max-width:100%;overflow-x:clip}
 .msg:has(>.av[data-loop]) .body{min-width:0;overflow-wrap:anywhere}
 .msgs{overflow-x:hidden}
+
+/* Italian brainrot character silhouettes attached to avatar rings */
+.shp-character{position:absolute;z-index:4;left:50%;top:-22%;width:46%;height:46%;transform:translateX(-50%);overflow:visible;pointer-events:none;color:var(--ch2);filter:drop-shadow(0 0 4px var(--ch1)) drop-shadow(0 0 8px var(--ch2));}
+.shp-av .shp-character{top:-26%;width:52%;height:52%;}
+.av .shp-character{top:-27%;width:55%;height:55%;}
