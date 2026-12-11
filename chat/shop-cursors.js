@@ -56,6 +56,10 @@ const SHAPES = {
   sword: { hs: [6, 6], b: '<g transform="rotate(-45 16 16)"><path d="M16 1.5L19 6V20H13V6Z"/><rect x="8.5" y="20" width="15" height="3.2" rx="1.4"/><rect x="14.4" y="23" width="3.2" height="6"/><circle cx="16" cy="30.2" r="1.7"/><path class="d" d="M16 5V19" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></g>' },
   cloud: { hs: [16, 16], b: '<path d="M9 25C4.5 25 3 20 6.5 18.5C6 13.5 12 11 15 14.5C17 10.5 24 11.5 24 17C28 17 29 25 24 25Z"/><path class="d" d="M8 21C8.5 19.5 10 19 11 19.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/>' },
   spark: { hs: [16, 16], b: `<path d="${poly(8, 16, 16, 14.5, 4.6)}"/><circle class="d" cx="16" cy="16" r="3.6" fill="#fff" fill-opacity=".85" stroke="none"/>` },
+  /* playful Italian-brainrot-inspired silhouettes */
+  shark: { hs: [7, 15], b: '<path d="M3 17Q8 7 19 9L27 4L25 13Q30 17 25 21L17 23L12 28L10 22Q5 21 3 17Z"/><circle cx="20" cy="14" r="1.4" fill="#fff" stroke="none"/><path d="M12 21L15 24L18 21" fill="none" stroke="#fff" stroke-width="1.2"/>' },
+  coffee: { hs: [6, 5], b: '<path d="M7 10H23V24Q23 27 20 27H10Q7 27 7 24Z"/><path d="M23 13H25Q29 13 28 18Q27 22 23 21" fill="none" stroke="url(#g{u})" stroke-width="2.4"/><path d="M11 6Q9 3 12 2M16 6Q14 3 17 2M20 6Q18 3 21 2" fill="none" stroke="url(#g{u})" stroke-width="1.8" stroke-linecap="round"/>' },
+  wood: { hs: [7, 5], b: '<path d="M10 3H22L24 27H8Z"/><path d="M12 8L20 8M11 15L21 15M12 22L20 22" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/><circle cx="13" cy="12" r="1.2" fill="#fff" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="#fff" stroke="none"/><path d="M13 18Q16 20 19 18" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>' },
 };
 const FALLBACK = 'arrow';
 
