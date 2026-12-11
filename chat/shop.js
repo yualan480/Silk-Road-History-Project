@@ -129,6 +129,17 @@ export function initShop(c) {
   }
   const equippedOf = kind => { for (const [id, on] of SH.mine) if (on && SH.byId.get(id)?.kind === kind) return SH.byId.get(id); return null; };
 
+  const CHARACTER_MARKS = {
+    fr_tungtung_sahur: '<path d="M39 5L59 11L56 27L61 42L52 57L35 54L27 43L29 26L24 14Z"/><path d="M34 24H38M48 24H51M38 37Q43 42 49 36" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M30 54L23 64M52 55L59 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+    fr_tralalero: '<path d="M10 37Q16 17 42 18L60 7L56 27Q68 39 57 49L42 52L31 65L27 51Q15 49 10 37Z"/><path d="M43 28H48M55 39L60 41" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M28 49L34 55L40 49" fill="none" stroke="#fff" stroke-width="2"/>',
+    fr_cappuccina: '<path d="M21 24H54V49Q54 57 46 57H29Q21 57 21 49Z"/><path d="M54 29H59Q68 29 65 40Q63 48 54 46" fill="none" stroke="currentColor" stroke-width="5"/><path d="M28 19Q24 12 30 7M39 19Q35 12 41 7M48 19Q44 12 50 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="36" r="2.5" fill="#fff"/><circle cx="45" cy="36" r="2.5" fill="#fff"/><path d="M34 44Q39 48 44 44" fill="none" stroke="#fff" stroke-width="2"/>',
+    fr_bombardiro: '<path d="M9 34L55 19L66 9L63 33L55 46L20 54L9 47Z"/><path d="M23 33L29 27L35 31L41 26L48 29L52 38L46 45L32 47L23 42Z"/><path d="M28 36H32M43 35H47" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M18 52L14 63M49 49L54 59" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  };
+  function characterMark(it, className) {
+    const d = CHARACTER_MARKS[it && it.id]; if (!d) return '';
+    const a = art(it);
+    return '<svg class="' + (className || 'shp-character') + '" viewBox="0 0 76 76" aria-hidden="true" style="--ch1:' + a.c1 + ';--ch2:' + a.c2 + '"><defs><linearGradient id="ch-' + esc(it.id) + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a.c1 + '"/><stop offset="1" stop-color="' + a.c2 + '"/></linearGradient></defs><g fill="url(#ch-' + esc(it.id) + ')" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">' + d + '</g></svg>';
+  }
   /* what the rest of Orbit uses */
   const frameOf = uid => SH.cos.get(uid)?.frame || (uid === S.me?.id ? equippedOf('frame') : null);
   function avAttr(uid) {   // goes inside the avatar's <span class="av">
@@ -136,7 +147,7 @@ export function initShop(c) {
     return ` data-uid="${esc(uid || '')}"${uid && uid === LP.holder ? ' data-loop="1"' : ''}${fs && FONT_STYLES.has(fs) ? ` data-fs="${fs}"` : ''}${f ? ` data-fr="1"${a.shape && a.shape !== 'ring' ? ` data-frs="${a.shape}"` : ''} style="--fr1:${a.c1};--fr2:${a.c2}"` : ''}`;
   }
   const LOOP_EL = '<u class="oloop" aria-hidden="true"><s></s><s></s></u>';
-  const avLoop = uid => (uid && uid === LP.holder ? LOOP_EL : '');   // the floating loop, placed at the end of the avatar
+  const avLoop = uid => { const f = frameOf(uid); return (f ? characterMark(f) : '') + (uid && uid === LP.holder ? LOOP_EL : ''); };   // the floating loop, placed at the end of the avatar
   const compOf = uid => SH.cos.get(uid)?.companion || (uid === S.me?.id ? equippedOf('companion') : null);
   function coHtml(uid) {   // the companion next to a name, with its own movement
     const it = compOf(uid); if (!it) return '';
@@ -168,7 +179,7 @@ export function initShop(c) {
   }
   function preview(it) {
     const a = art(it), shp = a.shape;
-    if (it.kind === 'frame') return `<span class="shp-av" data-fr="1"${shp && shp !== 'ring' ? ` data-frs="${shp}"` : ''} style="--fr1:${a.c1};--fr2:${a.c2}"><span class="av" style="background:${esc(S.me.avatar_color)}">${esc((S.me.display_name || '?')[0].toUpperCase())}</span></span>`;
+    if (it.kind === 'frame') return `<span class="shp-av" data-fr="1"${shp && shp !== 'ring' ? ` data-frs="${shp}"` : ''} style="--fr1:${a.c1};--fr2:${a.c2}">${characterMark(it)}<span class="av" style="background:${esc(S.me.avatar_color)}">${esc((S.me.display_name || '?')[0].toUpperCase())}</span></span>`;
     if (it.kind === 'font') return `<span class="shp-fntbox"><span class="fnt shp-fnt" data-fs="${FONT_STYLES.has(shp) ? shp : 'none'}" style="--f1:${a.c1};--f2:${a.c2}">${esc(S.me.display_name || 'Your name')}</span><small>${esc(STYLES.font.find(x => x[0] === shp)?.[1] || 'Text font')}</small></span>`;
     if (it.kind === 'trail') {
       if (shp && shp !== 'ring' && TR) { TR.startTrailPreviews(); return `<span class="shp-trailv" data-tpv="${shp}" data-c1="${a.c1}" data-c2="${a.c2}"></span>`; }
